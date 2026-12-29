@@ -1,4 +1,12 @@
+import json
+
 tasks: list[dict] = []
+DATA_FILE = "task.json"
+
+def save_tasks(items: list[dict]) -> None:
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(items, f, ensure_ascii=False, indent=2)
+
 
 
 def main() -> None:
@@ -15,6 +23,7 @@ def main() -> None:
                 print("待办内容不能为空")
                 continue
             tasks.append({"text":todo, "done":False})
+            save_tasks(tasks)
             print(f"已添加：{todo}")
 
         elif command == "done":
@@ -37,6 +46,7 @@ def main() -> None:
                 continue
 
             task["done"] = True
+            save_tasks(tasks)
             print(f'已完成：{task["text"]}')
 
 
@@ -55,6 +65,7 @@ def main() -> None:
                 print("序号超出范围")
                 continue
             task = tasks.pop(number - 1)
+            save_tasks(tasks)
             print(f"已删除:{task["text"]}")
 
         elif command == "list":
