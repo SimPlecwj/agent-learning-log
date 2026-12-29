@@ -31,6 +31,11 @@ def main() -> None:
                 print("序号超出范围")
                 continue
             task = tasks[number - 1]
+
+            if task["done"]:
+                print("待办已完成")
+                continue
+
             task["done"] = True
             print(f'已完成：{task["text"]}')
 
