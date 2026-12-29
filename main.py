@@ -1,4 +1,4 @@
-tasks: list[str] = []
+tasks: list[dict] = []
 
 
 def main() -> None:
@@ -10,19 +10,22 @@ def main() -> None:
             break
 
         elif command == "add":
-            todo = input("待办内容").strip()
+            todo = input("待办内容:").strip()
             if not todo:
                 print("待办内容不能为空")
                 continue
-            tasks.append(todo)
+            tasks.append({"text":todo, "done":False})
             print(f"已添加：{todo}")
 
         elif command == "list":
-            if len(tasks) == 0:
+            if not tasks:
                 print("暂无待办")
             else:
                 for index, task in enumerate(tasks, start=1):
-                    print(f"{index}. {task}")
+                    if task["done"]:
+                        print(f"{index}. [x] {task['text']}")
+                    else:
+                        print(f"{index}. [ ] {task['text']}")
         else:
             print(f"未知命令：{command}")
 
