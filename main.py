@@ -18,7 +18,15 @@ def main() -> None:
             print(f"已添加：{todo}")
 
         elif command == "done":
-            number = int(input("要完成的序号:").strip())
+            if not tasks:
+                print("暂无待办")
+                continue
+            raw = input("要完成的序号:").strip()
+            try:
+                number = int(raw)
+            except ValueError:
+                print("请输入数字序号")
+                continue
             task = tasks[number - 1]
             task["done"] = True
             print(f'已完成：{task["text"]}')
