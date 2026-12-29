@@ -27,6 +27,9 @@ def main() -> None:
             except ValueError:
                 print("请输入数字序号")
                 continue
+            if number <=0 or number > len(tasks):
+                print("序号超出范围")
+                continue
             task = tasks[number - 1]
             task["done"] = True
             print(f'已完成：{task["text"]}')
