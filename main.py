@@ -3,7 +3,7 @@ tasks: list[dict] = []
 
 def main() -> None:
     while True:
-        command = input("命令（add/list/quit）：").strip()
+        command = input("命令（add/list/done/quit）：").strip()
 
         if command == "quit":
             print("再见")
@@ -16,6 +16,12 @@ def main() -> None:
                 continue
             tasks.append({"text":todo, "done":False})
             print(f"已添加：{todo}")
+
+        elif command == "done":
+            number = int(input("要完成的序号:").strip())
+            task = tasks[number - 1]
+            task["done"] = True
+            print(f'已完成：{task["text"]}')
 
         elif command == "list":
             if not tasks:
