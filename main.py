@@ -41,6 +41,10 @@ def main() -> None:
 
 
         elif command == "delete":
+            if not tasks:
+                print("暂无待办")
+                continue
+
             raw = input("要删除的序号:").strip()
             try:
                 number = int(raw)
@@ -51,7 +55,7 @@ def main() -> None:
                 print("序号超出范围")
                 continue
             task = tasks.pop(number - 1)
-            print(f"已删除{task["text"]}")
+            print(f"已删除:{task["text"]}")
 
         elif command == "list":
             if not tasks:
