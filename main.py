@@ -3,7 +3,7 @@ tasks: list[dict] = []
 
 def main() -> None:
     while True:
-        command = input("命令（add/list/done/quit）：").strip()
+        command = input("命令（add/list/done/delete/quit）：").strip()
 
         if command == "quit":
             print("再见")
@@ -38,6 +38,20 @@ def main() -> None:
 
             task["done"] = True
             print(f'已完成：{task["text"]}')
+
+
+        elif command == "delete":
+            raw = input("要删除的序号:").strip()
+            try:
+                number = int(raw)
+            except ValueError:
+                print("请输入数字序号")
+                continue
+            if number <=0 or number > len(tasks):
+                print("序号超出范围")
+                continue
+            task = tasks.pop(number - 1)
+            print(f"已删除{task["text"]}")
 
         elif command == "list":
             if not tasks:
