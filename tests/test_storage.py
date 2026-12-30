@@ -27,3 +27,11 @@ def test_save_tasks_writes_readable_chinese_json(tmp_path):
 
     assert "买牛奶" in context
     assert "\\u" not in context
+
+def test_save_tasks_overwrites_existing_file(tmp_path):
+    path = tmp_path / "tasks.json"
+
+    save_tasks([{"text": "旧任务","done": True}], str(path))
+    save_tasks([{"text": "新任务","done": True}], str(path))
+
+    assert load_tasks(str(path)) == [{"text": "新任务","done": True}]
