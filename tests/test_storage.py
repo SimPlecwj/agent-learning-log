@@ -35,3 +35,11 @@ def test_save_tasks_overwrites_existing_file(tmp_path):
     save_tasks([{"text": "新任务","done": True}], str(path))
 
     assert load_tasks(str(path)) == [{"text": "新任务","done": True}]
+
+def test_save_and_load_empty_list(tmp_path):
+    path = tmp_path / "tasks.json"
+    items = []
+    save_tasks(items, str(path))
+
+    assert path.exists()
+    assert load_tasks(str(path)) == []
