@@ -10,3 +10,8 @@ def test_save_and_load_tasks(tmp_path):
     save_tasks(items, str(path))
 
     assert load_tasks(str(path)) == items
+
+def test_load_tasks_returns_empty_list_when_file_missing(tmp_path):
+    path = tmp_path / "not_exists.json"
+
+    assert load_tasks(str(path)) == []
