@@ -1,12 +1,23 @@
 import json
 
-tasks: list[dict] = []
 DATA_FILE = "task.json"
 
-def save_tasks(items: list[dict]) -> None:
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
+
+def load_tasks(path: str=DATA_FILE) -> list[dict]:
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+
+
+def save_tasks(items: list[dict],path: str=DATA_FILE) -> None:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(items, f, ensure_ascii=False, indent=2)
 
+
+tasks: list[dict] = load_tasks()
 
 
 def main() -> None:
